@@ -1,58 +1,67 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Administrasi Sekolah
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi administrasi untuk sekolah dengan jenjang TK dan SD. Data yang dikelola mencakup tahun ajaran, kelas, siswa, wali, pendaftaran siswa baru, dan kenaikan kelas. Seluruh halaman administrasi berada di balik proses login.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Dashboard**: menampilkan jumlah siswa aktif TK dan SD, jumlah kelas, serta distribusi siswa per kelas pada tahun ajaran aktif. Tersedia pintasan ke data siswa, pendaftaran baru, dan proses naik kelas.
+- **Tahun ajaran**: menambah tahun ajaran, menetapkan satu tahun sebagai aktif, dan menghapus tahun ajaran yang tidak aktif. Tahun aktif dipakai untuk pendaftaran, penempatan kelas, naik kelas, dan statistik dashboard.
+- **Kelas**: daftar rombel TK A1 sampai B3 dan Kelas 1A sampai 6C dari seeder, lengkap dengan jumlah siswa pada tahun ajaran aktif. Kelas baru dapat ditambahkan.
+- **Data siswa**: menambah, mengubah, menghapus, mencari, dan memfilter siswa. Pencarian mencakup nama, NIS, dan NISN; filter jenjang mencakup TK dan SD. Saat menambah siswa, wali bisa dipilih dari data yang ada atau dibuat baru.
+- **Data wali**: menambah, mengubah, menghapus, dan melihat daftar wali.
+- **Pendaftaran siswa baru**: form pendaftaran menyimpan data siswa, memilih wali dan kelas, lalu membuat penempatan kelas dengan status `baru` pada tahun ajaran aktif.
+- **Naik kelas**: memilih kelas asal, melihat siswa yang belum memiliki penempatan pada tahun ajaran aktif, lalu memindahkan siswa terpilih ke kelas tujuan. Untuk SD, target dibatasi pada tingkat yang sama atau satu tingkat di atasnya. TK A dapat tetap di TK A atau naik ke TK B; TK B hanya dapat tetap di TK B. Penempatan tahun ajaran aktif diperbarui, sementara riwayat kelas tahun sebelumnya tetap tersimpan.
+- **Profil pengguna**: mengubah data profil dan kata sandi, serta menghapus akun.
+- **Antarmuka**: navigasi samping responsif, modal, tabel dengan aksi berukuran minimal 44 px, dan dukungan Reduce Motion untuk guliran Lenis.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.3 dan Laravel 13
+- SQLite sebagai database lokal
+- Laravel Breeze untuk autentikasi
+- Blade, Tailwind CSS 3 melalui PostCSS, dan Alpine.js
+- Vite untuk build aset
+- Lenis untuk guliran halus, dengan `data-lenis-prevent` pada wadah gulir bertingkat
 
-## Learning Laravel
+## Menjalankan secara lokal
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Pastikan PHP, Composer, dan Node.js tersedia. Buat berkas `database/database.sqlite` bila belum ada, lalu jalankan:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer setup
+php artisan db:seed
+composer dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+`composer setup` menyalin `.env.example` menjadi `.env` bila `.env` belum ada, membuat application key, menjalankan migrasi, memasang dependensi npm, dan membangun aset. `composer dev` menjalankan server web, queue worker, dan Vite bersamaan.
 
-## Contributing
+Seeder membuat akun `admin@sekolah.test` dengan kata sandi `password` untuk pengembangan lokal. Ganti kredensial tersebut sebelum aplikasi dipakai di lingkungan bersama atau produksi.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Pengujian
 
-## Code of Conduct
+```bash
+composer test
+php vendor/bin/pint --test
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Untuk menjalankan satu pengujian:
 
-## Security Vulnerabilities
+```bash
+php artisan test --filter=nama_test
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Data untuk uji beban
 
-## License
+Setelah database terisi dan tahun ajaran aktif tersedia:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan db:seed --class=StressTestSeeder
+```
+
+Seeder ini menambah 500 wali dan 1.000 siswa dengan NIS unik, nama Indonesia, dan nomor telepon berformat `08...`. Setiap siswa mendapat penempatan kelas pada tahun ajaran aktif dengan status `aktif`. Seeder ini ditujukan untuk pengujian lokal dan menambah data di atas data yang sudah ada.
+
+## Batasan saat ini
+
+- Modul keuangan belum tersedia; dashboard masih menampilkan placeholder untuk ringkasan kas.
+- Belum ada pembagian peran. Seluruh rute administrasi hanya dilindungi middleware `auth`, dan rute registrasi Breeze masih terbuka.
+- `public/build` tidak disimpan di Git. Untuk kloning baru, jalankan `npm run build` atau `composer setup` sebelum membuka aplikasi.
